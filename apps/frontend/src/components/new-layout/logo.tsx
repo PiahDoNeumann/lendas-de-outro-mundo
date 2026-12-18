@@ -4,27 +4,22 @@ export const Logo = () => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="60"
-      height="60"
-      viewBox="0 0 200 200"
+      width="64"
+      height="41"
+      viewBox="0 0 260 165"
       fill="none"
-      className="mt-[8px] min-w-[60px] min-h-[60px]"
+      role="img"
+      aria-label="Pato Bragado Studio"
+      className="mt-[8px] min-w-[64px]"
     >
-      
-  <defs>
-    <radialGradient id="pbg" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stopColor="#e8f4ff" stopOpacity="0.95"/>
-      <stop offset="0.35" stopColor="#22d3ee" stopOpacity="0.55"/>
-      <stop offset="1" stopColor="#a855f7" stopOpacity="0.12"/>
-    </radialGradient>
-  </defs>
-  <circle cx="100" cy="100" r="86" fill="none" stroke="#22d3ee" strokeWidth="10"/>
-  <circle cx="100" cy="100" r="66" fill="none" stroke="#a855f7" strokeWidth="5" opacity="0.9"/>
-  <ellipse cx="100" cy="100" rx="30" ry="60" fill="url(#pbg)"/>
-  <rect x="96" y="44" width="8" height="112" rx="4" fill="#e8f4ff"/>
-  <circle cx="148" cy="52" r="5" fill="#e8f4ff"/>
-  <circle cx="54" cy="150" r="4" fill="#e8f4ff"/>
-
+      <defs><clipPath id="dt"><rect x="0" y="0" width="260" height="103"/></clipPath><clipPath id="db"><rect x="0" y="103" width="260" height="70"/></clipPath></defs>
+      <polygon points="3,50 44,76 18,80" fill="#f3f0e6"/>
+      <ellipse cx="115" cy="103" rx="95" ry="58" fill="#f3f0e6" clipPath="url(#dt)"/>
+      <ellipse cx="115" cy="103" rx="95" ry="58" fill="#5ecaa8" clipPath="url(#db)"/>
+      <line x1="20" y1="103" x2="210" y2="103" stroke="#114d5a" strokeWidth="3"/>
+      <circle cx="180" cy="30" r="30" fill="#f3f0e6"/>
+      <polygon points="207,29 250,40 207,51" fill="#f5a83c"/>
+      <circle cx="189" cy="31" r="4.5" fill="#114d5a"/>
     </svg>
   );
 };

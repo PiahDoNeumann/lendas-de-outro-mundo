@@ -3,9 +3,9 @@ import React from 'react';
 export const LogoTextComponent = () => {
   return (
     <svg
-      width="260"
-      height="40"
-      viewBox="0 0 260 40"
+      width="330"
+      height="48"
+      viewBox="0 0 330 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
@@ -13,13 +13,14 @@ export const LogoTextComponent = () => {
     >
       <text
         x="0"
-        y="28"
-        fill="currentColor"
+        y="36"
         fontFamily="Inter, Arial, sans-serif"
-        fontSize="26"
-        fontWeight="700"
+        fontSize="34"
+        fontWeight="600"
       >
-        Pato Bragado Studio
+        <tspan fill="#f3f0e6">pato</tspan>
+        <tspan fill="#5ecaa8">bragado</tspan>
+        <tspan fill="#f3f0e6" fontWeight="400">{' studio'}</tspan>
       </text>
     </svg>
   );
