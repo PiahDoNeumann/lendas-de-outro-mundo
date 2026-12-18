@@ -87,6 +87,14 @@ export class IntegrationManager {
   // provider through the new provider's OAuth and migrates the channel in
   // place, keeping its id, scheduled posts and settings.
   isHiddenProvider(identifier: string) {
+    // ONLY_PROVIDERS ("tiktok,instagram") is an allow-list: anything else is hidden
+    const only = (process.env.ONLY_PROVIDERS || '')
+      .split(',')
+      .map((p) => p.trim())
+      .filter(Boolean);
+    if (only.length && !only.includes(identifier)) {
+      return true;
+    }
     return (process.env.HIDDEN_PROVIDERS || '')
       .split(',')
       .map((p) => p.trim())
