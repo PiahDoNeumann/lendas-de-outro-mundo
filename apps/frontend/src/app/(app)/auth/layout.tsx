@@ -3,7 +3,6 @@ import { getT } from '@gitroom/react/translation/get.translation.service.backend
 export const dynamic = 'force-dynamic';
 import { ReactNode } from 'react';
 import loadDynamic from 'next/dynamic';
-import { TestimonialComponent } from '@gitroom/frontend/components/auth/testimonial.component';
 import { AttributionComponent } from '@gitroom/frontend/components/auth/attribution.component';
 import { LogoTextComponent } from '@gitroom/frontend/components/ui/logo-text.component';
 import { MantineWrapper } from '@gitroom/react/helpers/mantine.wrapper';
@@ -30,13 +29,24 @@ export default async function AuthLayout({
           </div>
         </div>
         <div className="text-[36px] flex-1 pt-[88px] hidden lg:flex flex-col items-center">
-          <div className="text-center">
-            Over <span className="text-[42px] text-[#FC69FF]">20,000+</span>{' '}
-            Entrepreneurs use
+          <div className="text-center mt-[120px]">
+            Pato Bragado Studio
             <br />
-            Postiz To Grow Their Social Presence
+            <span className="text-[20px] text-[#22D3EE]">
+              Publicação de vídeos do canal Lendas de Outro Mundo
+            </span>
           </div>
-          <TestimonialComponent />
+          <div className="text-[13px] mt-auto pb-[24px] text-[#9CA3AF]">
+            Software livre (AGPL-3.0), baseado em Postiz.{' '}
+            <a
+              className="underline"
+              href="https://github.com/PiahDoNeumann/lendas-de-outro-mundo"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Código-fonte
+            </a>
+          </div>
         </div>
       </div>
     </MantineWrapper>
