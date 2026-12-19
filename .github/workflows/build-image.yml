@@ -38,7 +38,7 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           docker buildx build --platform linux/${{ matrix.arch }} \
-            -f Dockerfile.dev \
+            -f docker/Dockerfile \
             --build-arg "NEXT_PUBLIC_VERSION=$TAG" \
             --provenance=false --sbom=false \
             -t "$IMAGE:$TAG-${{ matrix.arch }}" \
