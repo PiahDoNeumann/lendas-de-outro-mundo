@@ -73,6 +73,10 @@ const nextConfig = {
   async rewrites() {
     return [
       {
+        source: '/legal',
+        destination: '/legal/index.html',
+      },
+      {
         source: '/uploads/:path*',
         destination:
           process.env.STORAGE_PROVIDER === 'local'

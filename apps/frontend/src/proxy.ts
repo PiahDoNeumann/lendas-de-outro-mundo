@@ -47,6 +47,9 @@ export async function proxy(request: NextRequest) {
     nextUrl.pathname.startsWith('/p/') ||
     nextUrl.pathname.startsWith('/provider/') ||
     nextUrl.pathname.startsWith('/icons/') ||
+    // public legal pages (terms, privacy) of the Pato Bragado Studio brand
+    nextUrl.pathname === '/legal' ||
+    nextUrl.pathname.startsWith('/legal/') ||
     // the links of the review ask email, signed in or not
     nextUrl.pathname.startsWith('/review-ask/') ||
     // the consent screen of MCP / OAuth clients handles signed-out visitors
