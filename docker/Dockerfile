@@ -28,11 +28,18 @@ WORKDIR /app
 COPY . /app
 COPY var/docker/nginx.conf /etc/nginx/nginx.conf
 
+# Instala, compila e limpa na MESMA camada, senão o que se apaga continua pesando na imagem.
+# Remove os binários musl (a imagem é Debian/glibc) e o cache do pnpm dlx do prisma
+# (o prisma local de node_modules/.bin é usado na subida, ver prisma-db-push).
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
-    pnpm install --frozen-lockfile
-
-RUN --mount=type=cache,target=/app/apps/frontend/.next/cache,sharing=locked \
-    NODE_OPTIONS="--max-old-space-size=4096" pnpm run build
+    --mount=type=cache,target=/app/apps/frontend/.next/cache,sharing=locked \
+    pnpm install --frozen-lockfile \
+ && NODE_OPTIONS="--max-old-space-size=4096" pnpm run build \
+ && rm -rf /root/.cache/pnpm/dlx \
+    node_modules/@next/swc-linux-x64-musl \
+    node_modules/@swc/core-linux-x64-musl \
+    node_modules/@img/sharp-linuxmusl-x64 \
+    node_modules/@img/sharp-libvips-linuxmusl-x64
 
 COPY docker/healthcheck.sh /usr/local/bin/healthcheck.sh
 RUN chmod +x /usr/local/bin/healthcheck.sh
