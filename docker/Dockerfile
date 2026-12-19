@@ -25,11 +25,6 @@ RUN npm --no-update-notifier --no-fund --global install pnpm@10.6.1 pm2
 
 WORKDIR /app
 
-# Camada de dependências: só muda quando o lockfile muda (rebuilds ficam rápidos)
-COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
-RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
-    pnpm fetch
-
 COPY . /app
 COPY var/docker/nginx.conf /etc/nginx/nginx.conf
 
